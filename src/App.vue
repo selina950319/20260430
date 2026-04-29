@@ -1,4 +1,8 @@
 <template>
+  <StartScreen v-if="!started" @enter="started=true" />
+  <div v-if="started">
+  <!-- 原本所有畫面 -->
+</div>
   <div class="app">
 
     <h1 class="title">🎮 課堂互動工具</h1>
@@ -87,4 +91,11 @@ body {
   from { transform: translateY(20px); opacity:0 }
   to { transform: translateY(0); opacity:1 }
 }
+
 </style>
+<script setup>
+import { ref } from 'vue'
+import StartScreen from './components/StartScreen.vue'
+
+const started = ref(false)
+</script>
